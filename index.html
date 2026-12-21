@@ -70,10 +70,11 @@ box('ceiling',0,4.18,4.25,9,.18,8.7,dark);
 for(let z of [1.2,3.1,5,6.9]){box('wall moulding',-4.32,2,z,.035,2.8,.04,woodLight)}
 // Door is on the front wall; camera begins in the hallway facing it.
 const doorPivot=group(-1.85,0,.08);
-box('door leaf',.52,1.45,0,1.04,2.9,.13,woodLight).position.x=.52;
+function doorPart(name,x,y,z,w,h,d,material){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.name=name;m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;doorPivot.add(m);return m}
+doorPart('door leaf',.52,1.45,0,1.04,2.9,.13,woodLight);
 const doorPanelMat=mat(0x795747);
-for(let y of [.65,2.05]){const p=box('door inset',.52,y,-.076,.76,.95,.025,doorPanelMat);p.castShadow=false}
-const knob=sphere(.9,1.42,-.11,.055,gold);
+for(let y of [.65,2.05]){const p=doorPart('door inset',.52,y,-.076,.76,.95,.025,doorPanelMat);p.castShadow=false}
+const knob=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),gold);knob.position.set(.9,1.42,-.11);knob.name='door knob';doorPivot.add(knob);
 box('door frame left',-2.43,1.52,.04,.16,3.12,.25,wood);
 box('door frame right',-1.27,1.52,.04,.16,3.12,.25,wood);
 box('door lintel',-1.85,3.08,.04,1.3,.18,.25,wood);
