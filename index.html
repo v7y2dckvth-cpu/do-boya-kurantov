@@ -172,7 +172,7 @@ function openDoor(){
   entered=true;progress.entered=true;save();updateUI();
   setHint('Ты вошла в комнату. Осмотрись и найди телефон.');
   const from=camera.position.clone(),to=new THREE.Vector3(-1.1,1.65,1.35),lookFrom=new THREE.Vector3(-1.85,1.55,.2),lookTo=new THREE.Vector3(0,1.65,6.1),moveStart=performance.now();
-  function move(now){const k=Math.min(1,(now-moveStart)/1900),e=k*k*(3-2*k);camera.position.lerpVectors(from,to,e);const target=lookFrom.clone().lerp(lookTo,e);camera.lookAt(target);if(k<1)requestAnimationFrame(move);else{camera.rotation.order='YXZ';setHint('Телефон где-то здесь. Осмотри комнату, особенно письменный стол.');$('goalText').textContent='Найти телефон на письменном столе';}}
+  function move(now){const k=Math.min(1,(now-moveStart)/1900),e=k*k*(3-2*k);camera.position.lerpVectors(from,to,e);const target=lookFrom.clone().lerp(lookTo,e);camera.lookAt(target);if(k<1)requestAnimationFrame(move);else{camera.rotation.order='YXZ';setHint('Телефон где-то здесь. Осмотри комнату, особенно письменный стол.');}}
   requestAnimationFrame(move);
  }}
  requestAnimationFrame(step);
