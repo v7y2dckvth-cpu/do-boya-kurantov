@@ -1,141 +1,204 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#17131a"><title>До боя курантов</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#17131a">
+<title>До боя курантов</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap');
-:root{--gold:#e6c99e;--cream:#f3e7d9;--wine:#754557}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17131a;color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif}
-#game{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 40%,#4b3944,#17131a 75%)}canvas{display:block;width:100%;height:100%;outline:0}
-#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,#100c16a8 100%);z-index:2}
-#grain{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
-.top{position:fixed;z-index:5;top:0;left:0;right:0;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#17131acc,transparent);pointer-events:none}
-.brand{font:10px Manrope,sans-serif;letter-spacing:.25em;color:var(--gold)}.chapter{font-size:15px;color:#ead9c8}
-#hint{position:fixed;z-index:6;left:50%;bottom:112px;transform:translateX(-50%);padding:12px 20px;border:1px solid #d5b68b66;background:#1b1721d9;backdrop-filter:blur(12px);font-size:17px;letter-spacing:.02em;text-align:center;max-width:calc(100% - 32px);box-shadow:0 12px 40px #0006;transition:opacity .4s}
-#hint small{display:block;margin-top:3px;font:9px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c9ad8e}
-#inventory{position:fixed;z-index:7;bottom:0;left:0;right:0;min-height:84px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(0deg,#151118f5,#151118d9 72%,transparent);pointer-events:none}
-.invlabel{font:9px Manrope,sans-serif;letter-spacing:.2em;color:#a9948c;writing-mode:vertical-rl;transform:rotate(180deg)}
-#slots{display:flex;gap:8px}.slot{width:55px;height:53px;border:1px solid #a68b7955;background:#2b232caa;display:grid;place-items:center;color:#e5c69a;font-size:23px;border-radius:4px;pointer-events:auto}.slot small{font:9px Manrope,sans-serif;color:#c9b9ae}
-#task{font:12px Manrope,sans-serif;color:#c7b9b1;max-width:145px;line-height:1.45}#task b{display:block;color:var(--gold);font-size:9px;letter-spacing:.15em;font-weight:500;margin-bottom:4px}
-#title{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 38%,#59424cdd,#17131af7 72%);transition:opacity .9s,visibility .9s}
-#title.hide{opacity:0;visibility:hidden;pointer-events:none}.titlecard{max-width:520px}.moon{font-size:38px;color:var(--gold);text-shadow:0 0 30px #e6c99e88}.eyebrow{font:9px Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:16px}
-h1{font-size:clamp(48px,10vw,76px);line-height:.9;font-weight:400;margin:20px 0;color:#f4e4d3} .titlecard p{font-size:19px;line-height:1.45;color:#d4c2b9;max-width:380px;margin:18px auto 26px}
-.btn{border:1px solid #d3b184;background:linear-gradient(135deg,#815264,#4b303f);color:#fff0df;padding:14px 28px;font:12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 30px #0005}
-#dialog{position:fixed;inset:0;z-index:15;display:none;place-items:center;padding:20px;background:#100d12b8;backdrop-filter:blur(7px)}#dialog.show{display:grid}.panel{width:min(440px,100%);padding:26px;background:linear-gradient(145deg,#352936,#211b25);border:1px solid #b18b6d88;box-shadow:0 24px 70px #000b}.panel h2{font-size:32px;font-weight:400;color:#f0d7b6;margin:10px 0}.panel p{font-size:18px;line-height:1.5;color:#e2d5ce}.panel .btn{margin-top:8px}
-#fade{position:fixed;inset:0;background:#100c14;z-index:12;opacity:0;pointer-events:none;transition:opacity .8s}#fade.on{opacity:1}
-@media(max-width:600px){.top{padding:16px}.brand{font-size:8px}.chapter{font-size:13px}#hint{bottom:105px;font-size:15px;padding:10px 14px}#inventory{min-height:77px;padding-left:12px;padding-right:12px}.slot{width:48px;height:48px}#task{max-width:105px;font-size:10px}.titlecard p{font-size:17px}}
+:root{color-scheme:dark;--gold:#e8c99e;--cream:#f4e8db;--wine:#783d53}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17131a;color:var(--cream);font-family:Georgia,serif}
+#game{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 35%,#493440,#17131a 75%)}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,#100c18a8 100%);z-index:2}
+#top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;background:linear-gradient(#130f19bb,transparent);pointer-events:none}
+.brand{font:10px Arial;letter-spacing:.24em;color:#e8c99e}.chapter{font-size:12px;color:#e8d8ca}
+#hint{position:fixed;z-index:6;left:50%;bottom:calc(105px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;padding:11px 17px;border:1px solid #d5b17d66;background:#17131bdc;backdrop-filter:blur(10px);color:#f3dfc7;font-size:14px;line-height:1.35;box-shadow:0 10px 35px #0006}
+#bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:12px 16px calc(13px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:linear-gradient(transparent,#100d14dd 35%);pointer-events:none}
+#inventory{display:flex;gap:8px;align-items:center} .slot{width:48px;height:48px;border:1px solid #b9947155;background:#211b24d9;border-radius:7px;display:grid;place-items:center;color:#e8c99e;font-size:21px}.slot small{font:9px Arial;color:#d9c8b9}
+#goal{margin-left:auto;font:11px Arial;color:#d8c8bc;text-align:right;max-width:145px;line-height:1.35}#goal b{display:block;color:#e8c99e;font-weight:normal;margin-bottom:4px;letter-spacing:.12em}
+#overlay{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:#100c15b8;backdrop-filter:blur(8px)}#overlay.open{display:grid}.dialog{width:min(440px,100%);padding:25px;background:linear-gradient(145deg,#392c38,#211b25);border:1px solid #c09b7766;box-shadow:0 24px 70px #000b}.eyebrow{font:10px Arial;letter-spacing:.2em;color:#e8c99e;text-transform:uppercase}.dialog h2{font-size:27px;font-weight:normal;margin:10px 0;color:#f1ddc6}.dialog p{font-size:15px;line-height:1.6;color:#e1d3cb}.btn{border:1px solid #c49a78;background:#754356;color:#fff0e4;padding:12px 18px;font:14px Georgia;cursor:pointer;margin:8px 8px 0 0}.btn.secondary{background:#302630;border-color:#91766e}
+#start{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:25px;text-align:center;background:radial-gradient(ellipse at 50% 38%,#684956,#211923 66%,#100e14)}#start.hidden{display:none}.startcard{max-width:480px}.moon{font-size:38px;color:#e8c99e;text-shadow:0 0 35px #edc99488}.startcard h1{font-size:clamp(42px,10vw,66px);font-weight:normal;line-height:1;margin:20px 0 14px;color:#f1ddc6}.startcard p{color:#d2c0b9;line-height:1.65;font-size:15px;margin:0 auto 24px;max-width:360px}.startcard .btn{min-width:210px}
+#crosshair{position:fixed;z-index:4;left:50%;top:50%;width:7px;height:7px;border:1px solid #f4dfc6aa;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:.5}
+#toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:8;color:#f1d8b7;font:11px Arial;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .4s;pointer-events:none}
+@media(max-width:600px){#top{padding-left:13px;padding-right:13px}.brand{font-size:9px}#hint{font-size:13px;bottom:calc(91px + env(safe-area-inset-bottom))}.slot{width:43px;height:43px}#goal{font-size:10px;max-width:115px}.dialog{padding:21px}}
 </style>
 </head>
 <body>
-<div id="game"></div><div id="vignette"></div><div id="grain"></div>
-<div class="top"><div class="brand">ДО БОЯ КУРАНТОВ</div><div class="chapter" id="chapter">31 июля 2021 · первая глава</div></div>
-<div id="hint">Перед тобой дверь в комнату<small>нажми на ручку, чтобы войти</small></div>
-<div id="inventory"><div class="invlabel">ИНВЕНТАРЬ</div><div id="slots"></div><div id="task"><b>ТВОЯ ЦЕЛЬ</b><span id="tasktext">Войти в комнату</span></div></div>
-<div id="title"><div class="titlecard"><div class="moon">☾</div><div class="eyebrow">личная история · глава первая</div><h1>До боя<br>курантов</h1><p>Некоторые истории начинаются совершенно незаметно. Эта началась в один июльский день, с телефона, случайного профиля и сообщения.</p><button class="btn" id="start">Начать воспоминание</button></div></div>
-<div id="dialog"><div class="panel" id="panel"></div></div><div id="fade"></div>
+<div id="game"></div><div id="vignette"></div>
+<header id="top"><div class="brand">ДО БОЯ КУРАНТОВ</div><div class="chapter" id="chapter">Воспоминание I · 31 июля 2021</div></header>
+<div id="crosshair"></div><div id="toast"></div>
+<div id="hint">Перед тобой закрытая дверь. Нажми на неё, чтобы войти.</div>
+<footer id="bottom"><div id="inventory"><div class="slot"><small>ПУСТО</small></div></div><div id="goal"><b>ТВОЯ ЦЕЛЬ</b><span id="goalText">Открыть дверь и войти в комнату</span></div></footer>
+<div id="overlay"><div class="dialog" id="dialog"></div></div>
+<div id="start"><div class="startcard"><div class="moon">☾</div><div class="eyebrow">личная история · глава первая</div><h1>До боя<br>курантов</h1><p>31 июля 2021 года. Ты стоишь перед дверью своей комнаты. За ней обычный летний день, Морсик и телефон, который скоро изменит ход этой истории.</p><button class="btn" id="begin">Подойти к двери</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
 const $=id=>document.getElementById(id);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x211b27);scene.fog=new THREE.Fog(0x211b27,9,24);
-const camera=new THREE.PerspectiveCamera( sixty(),innerWidth/innerHeight,.1,80);
-function sixty(){return  sixtyValue()}function sixtyValue(){return  sixtyAngle}const sixtyAngle= sixtyFallback();
-function sixtyFallback(){return  sixtyConst}const sixtyConst= sixtyNum();
-function sixtyNum(){return  sixtyReal}const sixtyReal= sixtyActual();
-function sixtyActual(){return  sixtyDegrees}const sixtyDegrees= sixtyFinal();
-function sixtyFinal(){return  62}
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.outputColorSpace=THREE.SRGBColorSpace;$('game').appendChild(renderer.domElement);
+const SAVE='dbk_3d_progress_v1';
+let progress={entered:false,phone:false,read:false};
+try{progress={...progress,...JSON.parse(localStorage.getItem(SAVE)||'{}')}}catch(e){}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(progress))}catch(e){}}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x211923);scene.fog=new THREE.Fog(0x211923,13,28);
+const camera=new THREE.PerspectiveCamera(67,innerWidth/innerHeight,.1,100);
+camera.rotation.order='YXZ';
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+$('game').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xc9c5e8,0x45302d,1.6));
+const warm=new THREE.PointLight(0xffc88e,34,13,2);warm.position.set(1.7,3.3,5.3);warm.castShadow=true;scene.add(warm);
+const ceiling=new THREE.PointLight(0xffd5a5,22,12,2);ceiling.position.set(-2.2,3.4,3.8);scene.add(ceiling);
+const windowLight=new THREE.PointLight(0x9caee8,14,9,2);windowLight.position.set(2.4,2.4,0.3);scene.add(windowLight);
 const mat=(color,rough=.8,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
-const cream=mat(0xe9e1d7),ivory=mat(0xf1ebe2),wine=mat(0x713d52),wood=mat(0x654638),woodLight=mat(0x98715b),darkWood=mat(0x392a2d),gold=mat(0xc9a16d,.35,.65),wallmat=mat(0x59434a),wallSide=mat(0x392f3d),floorMat=mat(0x76584d),glass=new THREE.MeshPhysicalMaterial({color:0x9c8a9e,roughness:.18,metalness:.1,transparent:true,opacity:.48});
-scene.add(new THREE.HemisphereLight(0xc7b6d2,0x382a2a,1.35));
-const warm=new THREE.PointLight(0xffc98d,45,13,2);warm.position.set(-1.5,3.3,1.5);scene.add(warm);
-const windowLight=new THREE.DirectionalLight(0xb8a5d6,2.1);windowLight.position.set(3,5,-4);windowLight.castShadow=true;scene.add(windowLight);
-function box(parent,name,pos,size,material,opts={}){const m=new THREE.Mesh(new THREE.BoxGeometry(...size),material);m.name=name;m.position.set(...pos);m.castShadow=opts.cast!==false;m.receiveShadow=true;parent.add(m);return m}
-function cylinder(parent,name,pos,r1,r2,h,material,segments=24){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);m.name=name;m.position.set(...pos);m.castShadow=true;parent.add(m);return m}
-function sphere(parent,name,pos,scale,material){const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),material);m.name=name;m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;parent.add(m);return m}
-function makeTexture(base,lines,repeatX=2,repeatY=2){const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,512,512);for(let i=0;i<lines;i++){x.strokeStyle='rgba(25,15,20,'+(Math.random()*.09+.025)+')';x.lineWidth=Math.random()*2+1;x.beginPath();const y=Math.random()*512;x.moveTo(0,y);x.bezierCurveTo(150,y-10,350,y+10,512,y+(Math.random()-.5)*12);x.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(repeatX,repeatY);t.colorSpace=THREE.SRGBColorSpace;return t}
-const woodTex=makeTexture('#765548',70,2,4);const floorWood=new THREE.MeshStandardMaterial({map:woodTex,roughness:.83});
-const room=new THREE.Group();scene.add(room);
-// Room shell, real intersecting walls and floor
-box(room,'floor',[0,-.12,-2.7],[9,.24,10],floorWood);
-box(room,'back wall',[0,2.25,-7.7],[9,4.5,.22],wallmat);
-box(room,'left wall',[-4.5,2.25,-2.7],[.22,4.5,10],wallSide);
-box(room,'right wall',[4.5,2.25,-2.7],[.22,4.5,10],wallSide);
-box(room,'ceiling',[0,4.55,-2.7],[9,.18,10],wallSide);
-// wall panel mouldings
-for(let x=-4.05;x<=4.05;x+=.75){box(room,'wall moulding',[x,2.15,-7.565],[.018,3.75,.025],mat(0x87636a));}
-box(room,'baseboard',[0,.12,-7.54],[8.8,.22,.08],darkWood);box(room,'left baseboard',[-4.36,.12,-2.7],[.08,.22,9.8],darkWood);box(room,'right baseboard',[4.36,.12,-2.7],[.08,.22,9.8],darkWood);
-// ceiling coving and string lights
-for(const [x,z,len] of [[0,-7.52,8.7],[-4.38,-2.7,9.7],[4.38,-2.7,9.7]])box(room,'coving',[x,4.35,z],[x===0?len:.12,.12,x===0?.12:len],mat(0xb59a88));
-const wirePts=[];for(let i=0;i<=30;i++){const x=-4.1+i*8.2/30;wirePts.push(new THREE.Vector3(x,4.05+Math.sin(i/30*Math.PI)*-.42,-7.48))}
-const wire=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wirePts),80,.012,6,false),darkWood);room.add(wire);
-for(let i=0;i<13;i++){const x=-4+i*(8/12),y=4.05+Math.sin(i/12*Math.PI)*-.42;const bulb=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),new THREE.MeshBasicMaterial({color:0xffd99d}));bulb.position.set(x,y,-7.48);room.add(bulb);const glow=new THREE.PointLight(0xffc77d,.6,1.5);glow.position.copy(bulb.position);room.add(glow)}
-// Window on far wall to the right of door
-const win=new THREE.Group();win.position.set(2.35,2.75,-7.53);room.add(win);
-box(win,'window recess',[0,0,0],[1.75,2.35,.18],darkWood);box(win,'window glass',[0,0,.105],[1.53,2.12,.025],glass,{cast:false});
-for(const x of [-.78,.78])box(win,'window frame',[x,0,.16],[.09,2.3,.12],ivory);
-for(const y of [-1.12,1.12])box(win,'window frame',[0,y,.16],[1.65,.09,.12],ivory);
-box(win,'window mullion',[0,0,.17],[.055,2.12,.08],ivory);box(win,'window crossbar',[0,.15,.17],[1.55,.055,.08],ivory);
-const outside=new THREE.Mesh(new THREE.PlaneGeometry(1.48,2.05),new THREE.MeshBasicMaterial({color:0x75647e}));outside.position.set(0,0,.07);win.add(outside);
-const curtainMat=mat(0x342536);for(const x of [-1.02,1.02]){const c=box(win,'curtain',[x,0,.28],[.38,2.6,.18],curtainMat);c.rotation.z=x<0?-.04:.04;for(let j=0;j<4;j++)box(win,'curtain fold',[x+(j-1.5)*.07,0,.39],[.025,2.5,.025],mat(0x514050))}
-const rod=cylinder(win,'curtain rod',[0,1.34,.3],.035,.035,2.4,gold,16);rod.rotation.z=Math.PI/2;
-// Door at left of window, closed and facing camera, opens inward
-const doorGroup=new THREE.Group();doorGroup.position.set(.65,0,-7.38);room.add(doorGroup);
-box(doorGroup,'door frame',[-.88,1.22,-.03],[1.9,2.55,.25],darkWood);
-box(doorGroup,'door',[0,1.16,.13],[1.55,2.28,.13],wood);
-for(const y of [.53,1.68]){box(doorGroup,'door inset',[0,y,.205],[1.25,.78,.035],woodLight);box(doorGroup,'door panel',[0,y,.23],[1.12,.65,.025],wood)}
-const knob=sphere(doorGroup,'door handle',[.58,1.14,.32],[.075,.075,.075],gold);
-const hinges=[.35,1.15,1.95];hinges.forEach(y=>box(doorGroup,'hinge',[-.73,y,.22],[.06,.17,.035],gold));
-let doorOpened=false,entered=false,phoneFound=false,phase='door';const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let interactables=[];
-function tag(mesh,type){mesh.userData.action=type;interactables.push(mesh);return mesh}
-tag(knob,'door');tag(box(room,'door click target',[.65,1.2,-7.12],[1.65,2.5,.15],new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}),{cast:false}),'door');
-// Wardrobe far left, white doors with burgundy ribbons
-const wardrobe=new THREE.Group();wardrobe.position.set(-2.65,0,-7.15);room.add(wardrobe);
-box(wardrobe,'wardrobe body',[0,1.42,0],[2.25,2.85,.75],mat(0xbdb4aa));box(wardrobe,'wardrobe top',[0,2.9,0],[2.35,.12,.84],ivory);
-for(const x of [-.54,.54]){box(wardrobe,'white wardrobe door',[x,1.45,.4],[1.04,2.62,.08],cream);box(wardrobe,'door inset',[x,1.45,.45],[.91,2.46,.025],ivory);cylinder(wardrobe,'handle',[x+(x<0?.42:-.42),1.45,.49],.018,.018,.22,gold,12)}
-for(const x of [-.98,.02]){const ribbon=box(wardrobe,'burgundy ribbon',[x,1.45,.49],[.09,2.63,.025],wine);box(wardrobe,'ribbon bow',[x,2.58,.53],[.3,.11,.04],wine);}
-// desk in far right corner
-const desk=new THREE.Group();desk.position.set(3.12,0,-5.95);room.add(desk);
-box(desk,'desk top',[0,1.12,0],[2.15,.16,.9],woodLight);box(desk,'desk apron',[0,.98,0],[1.95,.18,.72],wood);
-for(const x of [-.88,.88])for(const z of [-.3,.3])box(desk,'desk leg',[x,.5,z],[.12,1,.12],darkWood);
-box(desk,'drawer',[0,.84,.38],[.8,.2,.08],wood);sphere(desk,'drawer knob',[0,.84,.44],[.035,.035,.025],gold);
-// tabletop lamp and books
-const lamp=new THREE.Group();lamp.position.set(-.65,1.22,-.12);desk.add(lamp);cylinder(lamp,'lamp base',[0,.04,0],.2,.2,.07,gold);cylinder(lamp,'lamp stem',[0,.34,0],.035,.035,.55,darkWood);const shade=new THREE.Mesh(new THREE.CylinderGeometry(.13,.34,.4,32,1,true),mat(0xe7c99e,.6));shade.position.y=.73;lamp.add(shade);const lampLight=new THREE.PointLight(0xffc77e,8,4,2);lampLight.position.set(0,.62,0);lamp.add(lampLight);
-for(let i=0;i<3;i++){const b=box(desk,'books',[-.05+i*.02,1.24,-.18],[.45,.055,.28],[wine,mat(0xd0b89b),mat(0x55435b)][i]);b.rotation.y=-.12}
-// phone on desk, obvious but not marked until room entry
-const phone=new THREE.Group();phone.position.set(.55,1.25,.03);desk.add(phone);
-const phoneBody=box(phone,'phone',[0,.08,0],[.28,.5,.035],mat(0x171820,.25,.3));phoneBody.rotation.z=-.12;const phoneScreen=box(phone,'phone screen',[0,.085,.02],[.245,.455,.008],mat(0x262b3a,.2));phoneScreen.material.emissive=new THREE.Color(0x252b46);phoneScreen.material.emissiveIntensity=.25;phoneBody.rotation.z=-.12;phoneScreen.rotation.z=-.12;
-tag(phoneBody,'phone');
-// Bed in foreground facing wardrobe, headboard toward back wall
-const bed=new THREE.Group();bed.position.set(-.65,0,-2.65);room.add(bed);
-box(bed,'bed base',[0,.43,0],[3.25,.55,4.25],darkWood);box(bed,'mattress',[0,.78,0],[3.35,.34,4.25],mat(0xe6dcd3));box(bed,'burgundy bedspread',[0,.99,.6],[3.38,.13,2.9],mat(0x86566a));
-for(const x of [-.88,.88]){const pillow=box(bed,'pillow',[x,1.03,-1.45],[1.2,.22,.82],ivory);pillow.rotation.z=x*.035}
-box(bed,'headboard',[0,1.12,-2.05],[3.5,1.25,.18],woodLight);for(let x=-1.4;x<=1.4;x+=.35)cylinder(bed,'headboard detail',[x,1.18,-1.94],.025,.025,.8,gold,8);
-// rug in front of bed
-const rug=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,.035,64),mat(0x76505c));rug.position.set(.2,.015,-4.4);rug.scale.z=.52;rug.receiveShadow=true;room.add(rug);
-const rug2=new THREE.Mesh(new THREE.CylinderGeometry(1.95,1.95,.02,64),mat(0x96736e));rug2.position.set(.2,.04,-4.4);rug2.scale.z=.52;room.add(rug2);
-// small bedside details
-const plant=new THREE.Group();plant.position.set(-3.55,0,-5.1);room.add(plant);cylinder(plant,'pot',[0,.23,0],.2,.15,.4,mat(0x9a6d61));for(let i=0;i<7;i++){const leaf=sphere(plant,'leaf',[Math.cos(i)*.2,.65+Math.random()*.2,Math.sin(i)*.2],[.09,.32,.045],mat(0x52644d));leaf.rotation.z=(Math.random()-.5)*.9}
-const frame=box(room,'picture frame',[-.7,3.05,-7.53],[1.05,.72,.07],gold);box(room,'picture art',[-.7,3.05,-7.48],[.92,.59,.025],mat(0x8c6b75));
-const dust=new THREE.Group();scene.add(dust);for(let i=0;i<65;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.009+Math.random()*.012,6,6),new THREE.MeshBasicMaterial({color:0xffe0b0,transparent:true,opacity:.28}));p.position.set((Math.random()-.5)*8,Math.random()*4.2-0.1,-7+Math.random()*9);dust.add(p)}
-// Start outside the closed bedroom door. The room is hidden by the door until it opens.
-camera.position.set(.65,1.65,-3.15);camera.rotation.set(0,0,0);camera.lookAt(.65,1.55,-7.5);
-const startPos=new THREE.Vector3(.65,1.65,-3.15),insidePos=new THREE.Vector3(.35,1.65,-4.55),insideLook=new THREE.Vector3(.25,1.65,-7.2);
-let anim=null,lookTarget=insideLook.clone();
-function tweenCamera(to,look,duration,done){const from=camera.position.clone(),fromLook=lookTarget.clone(),start=performance.now();anim={update(now){const t=Math.min(1,(now-start)/duration),e=t*t*(3-2*t);camera.position.lerpVectors(from,to,e);lookTarget.lerpVectors(fromLook,look,e);camera.lookAt(lookTarget);if(t>=1){anim=null;done?.()}}}}
-function updateUI(){const slots=$('slots');slots.innerHTML=phoneFound?'<div class="slot">📱<small>Телефон</small></div>':'';$('tasktext').textContent=phase==='door'?'Войти в комнату':phoneFound?'Открыть телефон':'Найти телефон';$('chapter').textContent=phoneFound?'31 июля 2021 · первое сообщение':'31 июля 2021 · первая глава'}
-function setHint(main,sub){$('hint').innerHTML=main+(sub?'<small>'+sub+'</small>':'')}
-function openDialog(title,body,button,callback){$('panel').innerHTML='<div class="eyebrow">Воспоминание · 31 июля 2021</div><h2>'+title+'</h2><p>'+body+'</p><button class="btn" id="ok">'+button+'</button>';$('dialog').classList.add('show');$('ok').onclick=()=>{$('dialog').classList.remove('show');callback?.()}}
-function enterRoom(){if(phase!=='door')return;phase='entering';doorOpened=true;setHint('Дверь медленно открывается…','');const pivot=new THREE.Group();doorGroup.add(pivot); // animate door around hinge by reparenting its leaf parts
- const leafs=doorGroup.children.filter(o=>o.name==='door'||o.name==='door inset'||o.name==='door panel'||o.name==='hinge'||o.name==='door handle');
- const world=new THREE.Group();world.position.set(-.78,0,.12);doorGroup.add(world);leafs.forEach(o=>{const p=o.position.clone();doorGroup.remove(o);world.add(o);o.position.x+=.78;o.position.z-=.12});doorGroup.userData.leaf=world;
- const t0=performance.now();function swing(now){const t=Math.min(1,(now-t0)/1300),e=t*t*(3-2*t);world.rotation.y=-1.45*e;if(t<1)requestAnimationFrame(swing);else{tweenCamera(insidePos,insideLook,2300,()=>{phase='room';$('tasktext').textContent='Найти телефон';setHint('Ты вошла в комнату','Осмотрись. Телефон где-то на письменном столе.');});}}requestAnimationFrame(swing)}
-function findPhone(){if(phase!=='room'||phoneFound)return;phoneFound=true;phase='found';phoneBody.material=mat(0x20232b,.2,.25);phoneScreen.material.emissive=new THREE.Color(0x9b85ad);phoneScreen.material.emissiveIntensity=1.3;updateUI();openDialog('Ты нашла телефон','Он лежит на письменном столе. Экран загорается, когда ты берёшь его в руки. На нём привычные приложения, среди них Дайвинчик. Ты открываешь его просто посмотреть анкеты.','Открыть Дайвинчик',()=>{openDialog('Дайвинчик','Ты листаешь анкеты после обеда. Один профиль цепляет внимание. Ничего грандиозного: просто человек по ту сторону экрана, с которым ты ещё не знакома.','Продолжить',()=>{openDialog('Первый разговор','Вы начинаете общаться. Сначала обычные фразы, шутки и лёгкое любопытство. Ты ещё не знаешь, насколько часто потом будешь возвращаться к этому дню.','Сохранить воспоминание',()=>{phase='done';setHint('31 июля 2021 года. Так начинается ваша история.','глава первая завершена');$('tasktext').textContent='Воспоминание сохранено'})})})}
-function onPointer(e){if($('title').classList.contains('hide')===false||$('dialog').classList.contains('show'))return;pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(interactables,true);if(!hits.length)return;let obj=hits[0].object;while(obj&&!obj.userData.action)obj=obj.parent;if(!obj)return;if(obj.userData.action==='door'&&phase==='door')enterRoom();else if(obj.userData.action==='phone'&&phase==='room')findPhone()}
-renderer.domElement.addEventListener('pointerdown',onPointer);
-$('start').onclick=()=>{$('title').classList.add('hide');setHint('Перед тобой дверь в комнату','нажми на ручку, чтобы войти')};
-const clock=new THREE.Clock();function animate(now){requestAnimationFrame(animate);if(anim)anim.update(now);dust.children.forEach((p,i)=>{p.position.y+=Math.sin(now*.0003+i)*.0004;p.position.x+=Math.cos(now*.0002+i)*.0002});if(phase==='room'){phoneBody.material.emissiveIntensity=.12+Math.sin(now*.003)*.08;}renderer.render(scene,camera)}requestAnimationFrame(animate);
-function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))}addEventListener('resize',resize);
+const wood=mat(0x69483c),woodLight=mat(0x9b7055),cream=mat(0xe9e0d5),fabric=mat(0x87556a),fabricLight=mat(0xc8aaa5),dark=mat(0x342631),gold=mat(0xc9a16f,.35,.65),wall=mat(0x67505a),wall2=mat(0x493744),white=mat(0xf0e9df),glass=new THREE.MeshPhysicalMaterial({color:0x9ba6c8,roughness:.16,metalness:.1,transparent:true,opacity:.38});
+function box(name,x,y,z,w,h,d,material,opts={}){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.name=name;m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
+function group(x=0,y=0,z=0){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);return g}
+function sphere(x,y,z,r,material){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
+function cylinder(x,y,z,rt,rb,h,material){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,24),material);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
+function addLabel(text,x,y,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#f4e5d3';ctx.font='26px Georgia';ctx.textAlign='center';ctx.fillText(text,256,75);const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false}));s.position.set(x,y,z);s.scale.set(1.3,.33,1);scene.add(s);return s}
+// Room shell: open front wall keeps the whole interior visible after the doorway sequence.
+box('floor',0,-.16,4.2,9,.3,9,wood);
+for(let i=0;i<18;i++){const seam=box('floorboard',-4.25+i*.5,.002,4.2,.018,.006,8.7,mat(0x392b2b));seam.castShadow=false}
+box('back wall',0,2.05,8.55,9,4.2,.22,wall);
+box('left wall',-4.45,2.05,4.25,.22,4.2,8.7,wall2);
+box('right wall',4.45,2.05,4.25,.22,4.2,8.7,wall2);
+box('ceiling',0,4.18,4.25,9,.18,8.7,dark);
+// decorative wall mouldings
+for(let z of [1.2,3.1,5,6.9]){box('wall moulding',-4.32,2,z,.035,2.8,.04,woodLight)}
+// Door is on the front wall; camera begins in the hallway facing it.
+const doorPivot=group(-1.85,0,.08);
+box('door leaf',.52,1.45,0,1.04,2.9,.13,woodLight).position.x=.52;
+const doorPanelMat=mat(0x795747);
+for(let y of [.65,2.05]){const p=box('door inset',.52,y,-.076,.76,.95,.025,doorPanelMat);p.castShadow=false}
+const knob=sphere(.9,1.42,-.11,.055,gold);
+box('door frame left',-2.43,1.52,.04,.16,3.12,.25,wood);
+box('door frame right',-1.27,1.52,.04,.16,3.12,.25,wood);
+box('door lintel',-1.85,3.08,.04,1.3,.18,.25,wood);
+box('threshold',-1.85,.035,.28,1.3,.08,.42,gold);
+// Window immediately to the right of the door on the same front wall.
+const wx=.45,wz=.12;
+box('window recess',wx,2.35,wz,.2,2.05,.25,dark);
+box('window glass',wx,2.35,wz-.14,1.65,1.72,.035,glass);
+for(let x of [wx-.87,wx+.87])box('window side',x,2.35,wz-.2,.11,2,.15,wood);
+for(let y of [1.35,3.35])box('window top bottom',wx,y,wz-.2,1.82,.11,.15,wood);
+box('window vertical',wx,2.35,wz-.24,.07,1.85,.08,wood);
+box('window horizontal',wx,2.35,wz-.24,1.75,.07,.08,wood);
+const curtainMat=mat(0x493042);
+for(let x of [wx-1.05,wx+1.05]){const c=box('curtain',x,2.3,wz-.38,.35,2.2,.25,curtainMat);c.rotation.z=x<wx?-.06:.06}
+box('curtain rod',wx,3.53,wz-.38,2.5,.045,.045,gold);
+// Wardrobe on the wall opposite the bed, detailed white fronts and burgundy ribbons.
+const wardrobe=group(-3.55,0,5.7);
+box('wardrobe body',0,1.55,0,1.45,3.1,.72,mat(0xb9ada4));
+for(let i=0;i<3;i++){const panel=box('wardrobe door',-.47+i*.47,1.57,-.39,.445,2.96,.07,white);panel.material=mat(i===1?0xf2ece4:0xe5ddd4)}
+for(let x of [-.65,-.18,.29,.76])box('burgundy ribbon',x,1.57,-.435,.035,2.96,.018,fabric);
+for(let x of [-.22,.22,.69])sphere(x,1.52,-.49,.025,gold);
+// Bed in foreground, headboard toward back; layered duvet and pillows.
+const bed=group(-.6,0,4.85);
+box('bed frame',0,.43,0,2.9,.48,3.8,wood);
+box('mattress',0,.78,-.05,2.82,.38,3.65,cream);
+box('duvet',0,1.02,.55,2.8,.28,2.45,fabric);
+box('duvet fold',0,1.18,-.78,2.8,.12,.55,fabricLight);
+for(let x of [-.72,.72]){const pillow=box('pillow',x,1.05,-1.42,1.05,.25,.78,white);pillow.rotation.z=x<0?-.04:.04}
+box('headboard',0,1.25,-1.95,3.02,1.15,.18,woodLight);
+for(let x of [-1.25,1.25]){cylinder(x,.22,-1.45,.07,.08,.42,wood)}
+// Bedside table and warm lamp
+box('nightstand',-2.65,.55,2.95,.75,1.05,.72,woodLight);
+box('nightstand drawer',-2.65,.72,2.56,.64,.27,.035,wood);
+sphere(-2.65,.72,2.51,.035,gold);
+cylinder(-2.65,1.25,2.95,.18,.27,.38,mat(0xe6c79c));
+cylinder(-2.65,1.02,2.95,.025,.025,.22,gold);
+const lampLight=new THREE.PointLight(0xffc27a,9,4,2);lampLight.position.set(-2.65,1.55,2.95);scene.add(lampLight);
+// Desk in the far right corner, as agreed.
+const desk=group(3.2,0,6.35);
+box('desk top',0,1.22,0,2.05,.16,1.05,woodLight);
+for(let x of [-.85,.85])for(let z of [-.36,.36])box('desk leg',x,.59,z,.12,1.2,.12,wood);
+box('desk drawer',0,.99,-.35,1.65,.28,.48,wood);
+for(let x of [-.5,.5])sphere(x,1,-.61,.035,gold);
+// Desk clutter: books, cup, little framed photo.
+for(let i=0;i<3;i++){const b=box('book',-.62+i*.07,1.36,-.18,.48,.08,.58,mat([0x784656,0xd1b28e,0x46505e][i]));b.rotation.y=-.12}
+cylinder(.58,1.39,-.15,.12,.13,.25,cream);
+const photo=box('photo frame',.82,1.68,-.25,.38,.48,.055,gold);photo.rotation.y=-.2;
+box('photo picture',.82,1.68,-.286,.29,.36,.012,mat(0x75647a));
+// Rug, fairy lights and little warm bulbs around the upper walls.
+const rug=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,.035,64),mat(0x694653));rug.position.set(.1,.025,3.35);rug.scale.z=.66;rug.receiveShadow=true;scene.add(rug);
+const rugInner=new THREE.Mesh(new THREE.CylinderGeometry(1.72,1.72,.04,64),mat(0x987276));rugInner.position.set(.1,.05,3.35);rugInner.scale.z=.66;scene.add(rugInner);
+for(let i=0;i<22;i++){const x=-4+i*.38;const y=3.55+Math.sin(i*.48)*.18;const z=8.36;const bulb=sphere(x,y,z,.045,mat(0xffd89b,.25));const l=new THREE.PointLight(0xffc77d,.55,1.1);l.position.set(x,y,z-.18);scene.add(l)}
+// A soft armchair and plant fill the corner, without crowding the play space.
+const chair=group(2.9,0,3.1);
+box('chair seat',0,.55,0,1.15,.28,1.05,fabric);
+box('chair back',0,1.15,-.43,1.15,1.15,.24,fabric);
+for(let x of [-.49,.49])box('chair arm',x,.83,0,.18,.65,1,fabric);
+for(let x of [-.43,.43])for(let z of [-.38,.38])box('chair foot',x,.2,z,.09,.4,.09,wood);
+cylinder(3.85,.75,2.15,.32,.38,1.5,mat(0x8c5c46));
+for(let i=0;i<7;i++){const leaf=sphere(3.85+Math.cos(i)*.27,1.65+Math.sin(i*2)*.22,2.15+Math.sin(i)*.25,.19,mat(0x52654d));leaf.scale.set(.55,1.6,.5)}
+// Phone object on the desk. It is the only required interaction after entering.
+const phone=group(3.1,1.34,6.25);
+const phoneBody=box('phone',0,.08,0,.25,.045,.48,mat(0x171820,.25,.35));phoneBody.rotation.y=-.22;
+const phoneScreen=box('phone screen',0,.105,-.005,.21,.012,.4,mat(0x8390a7,.2));phoneScreen.rotation.y=-.22;
+const phoneGlow=new THREE.PointLight(0x9cb8ff,1.8,1.3);phoneGlow.position.set(3.1,1.62,6.2);scene.add(phoneGlow);
+const phoneHit=new THREE.Mesh(new THREE.BoxGeometry(.8,.65,.9),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));phoneHit.position.set(3.1,1.55,6.25);phoneHit.name='phoneTarget';scene.add(phoneHit);
+// small black cat resting on the bed: Morсik.
+const catMat=mat(0x17151b,.9);
+const cat=group(-1.05,1.28,5.75);
+const body=new THREE.Mesh(new THREE.SphereGeometry(.35,20,16),catMat);body.scale.set(1.35,.72,.85);body.castShadow=true;cat.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.22,20,16),catMat);head.position.set(.35,.1,-.1);head.castShadow=true;cat.add(head);
+for(let x of [.22,.48]){const ear=new THREE.Mesh(new THREE.ConeGeometry(.09,.2,4),catMat);ear.position.set(x,.29,-.12);cat.add(ear)}
+for(let x of [.29,.42]){const eye=sphere(0,0,0,.025,mat(0xe4c98e));eye.position.set(x,.13,.09);cat.add(eye)}
+// Player starts outside, facing the closed door. Then crosses the threshold.
+const hallwayFloor=box('hall floor',-1.85,-.18,-2.8,5,.25,6,mat(0x40313a));
+const hallwayWall=box('hall wall',-1.85,2,-5.7,5,4,.2,wall2);
+camera.position.set(-1.85,1.68,-4.25);camera.lookAt(-1.85,1.55,.1);
+let entered=progress.entered, doorOpen=false, anim=null, yaw=0,pitch=0,drag=false,lastX=0,lastY=0;
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+function setHint(t){$('hint').textContent=t}
+function updateUI(){
+ $('inventory').innerHTML=progress.phone?'<div class="slot">📱<small>ТЕЛЕФОН</small></div>':'<div class="slot"><small>ПУСТО</small></div>';
+ $('goalText').textContent=progress.phone?(progress.read?'Первая переписка сохранена':'Открыть найденный телефон'):(entered?'Найти телефон в комнате':'Открыть дверь и войти в комнату');
+ $('chapter').textContent=progress.phone?'Воспоминание I · Первое сообщение':'Воспоминание I · 31 июля 2021';
+}
+function showDialog(title,body,button,callback){
+ $('dialog').innerHTML='<div class="eyebrow">Воспоминание · 31 июля 2021</div><h2>'+title+'</h2><p>'+body+'</p><button class="btn" id="dialogBtn">'+button+'</button>';
+ $('overlay').classList.add('open');$('dialogBtn').onclick=()=>{$('overlay').classList.remove('open');if(callback)callback()};
+}
+function openDoor(){
+ if(doorOpen||entered)return;doorOpen=true;
+ setHint('Дверь медленно открывается…');
+ const start=performance.now(),duration=1250;
+ function step(now){const t=Math.min(1,(now-start)/duration);doorPivot.rotation.y=-Math.sin(t*Math.PI/2)*1.48;if(t<1)requestAnimationFrame(step);else{
+  entered=true;progress.entered=true;save();updateUI();
+  setHint('Ты вошла в комнату. Осмотрись и найди телефон.');
+  const from=camera.position.clone(),to=new THREE.Vector3(-1.1,1.65,1.35),lookFrom=new THREE.Vector3(-1.85,1.55,.2),lookTo=new THREE.Vector3(0,1.65,6.1),moveStart=performance.now();
+  function move(now){const k=Math.min(1,(now-moveStart)/1900),e=k*k*(3-2*k);camera.position.lerpVectors(from,to,e);const target=lookFrom.clone().lerp(lookTo,e);camera.lookAt(target);if(k<1)requestAnimationFrame(move);else{camera.rotation.order='YXZ';setHint('Телефон где-то здесь. Осмотри комнату, особенно письменный стол.');$('goalText').textContent='Найти телефон на письменном столе';}}
+  requestAnimationFrame(move);
+ }}
+ requestAnimationFrame(step);
+}
+function pickPhone(){
+ if(!entered||progress.phone)return;
+ progress.phone=true;save();updateUI();phoneGlow.intensity=.15;
+ showDialog('Ты нашла телефон','Он лежит на письменном столе. Экран загорается, и ты машинально открываешь Дайвинчик. Просто посмотреть анкеты, поставить пару лайков, пошутить. Обычный день, который ты ещё не считаешь началом чего-то важного.','Открыть Дайвинчик',()=>showDialog('Дайвинчик','Ты листаешь анкеты. Один профиль цепляет внимание. Пока это просто случайный человек по ту сторону экрана. Но именно с этого начинается ваша история.','Продолжить',()=>{progress.read=true;save();updateUI();setHint('Первая переписка впереди. Воспоминание сохранено.');}));
+}
+function castAt(clientX,clientY){pointer.x=clientX/innerWidth*2-1;pointer.y=-(clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);return raycaster.intersectObjects(scene.children,true)}
+function tryInteract(x,y){
+ if(!entered){const hits=castAt(x,y);if(hits.some(h=>h.object.name.startsWith('door')||h.object.parent===doorPivot||h.object===knob)){openDoor();return}openDoor();return}
+ const hits=castAt(x,y);for(const h of hits){let o=h.object;while(o&&o!==scene){if(o.name==='phoneTarget'||o.name==='phone'){pickPhone();return}o=o.parent}}
+ // aim assist: if the user taps the desk area, raycast against the phone's broad target volume
+ if(!progress.phone){const v=new THREE.Vector3(3.1,1.5,6.25).project(camera);const sx=(v.x+1)*innerWidth/2,sy=(1-v.y)*innerHeight/2;if(Math.hypot(sx-x,sy-y)<Math.min(130,innerWidth*.25)){pickPhone();return}}
+}
+renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag||!entered)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=Math.max(-.55,Math.min(.55,pitch-dy*.003));camera.rotation.set(pitch,yaw,0,'YXZ')});
+renderer.domElement.addEventListener('pointerup',e=>{if(!drag)return;drag=false;if(Math.abs(e.clientX-lastX)+Math.abs(e.clientY-lastY)<8)tryInteract(e.clientX,e.clientY)});
+renderer.domElement.addEventListener('click',e=>{if(!entered)openDoor()});
+window.addEventListener('keydown',e=>{if(e.key==='e'||e.key==='Enter'){if(!entered)openDoor();else if(!progress.phone)pickPhone()}});
+$('begin').onclick=()=>{$('start').classList.add('hidden');setHint('Нажми на дверь перед собой, чтобы открыть её.');};
+if(progress.entered){entered=true;doorOpen=true;doorPivot.rotation.y=-1.48;camera.position.set(-1.1,1.65,1.35);camera.lookAt(0,1.65,6.1);$('start').classList.add('hidden');setHint(progress.phone?'Телефон уже найден. Воспоминание сохранено.':'Ты вернулась в комнату. Найди телефон на письменном столе.');}
 updateUI();
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))});
+const clock=new THREE.Clock();
+function render(){requestAnimationFrame(render);const t=clock.getElapsedTime();for(let i=0;i<scene.children.length;i++){const o=scene.children[i];if(o.isPointLight&&o!==warm&&o!==ceiling&&o!==windowLight&&o!==lampLight&&o!==phoneGlow){o.intensity=.35+.22*Math.sin(t*2+i)}}renderer.render(scene,camera)}
+render();
 </script>
 </body></html>
