@@ -158,7 +158,6 @@ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 function setHint(t){$('hint').textContent=t}
 function updateUI(){
  $('inventory').innerHTML=Array.from({length:6},(_,i)=>i===0&&progress.phone?'<div class="slot">📱</div>':'<div class="slot"></div>').join('');
- $('goalText').textContent=progress.phone?(progress.read?'Первая переписка сохранена':'Открыть найденный телефон'):(entered?'Найти телефон в комнате':'Открыть дверь и войти в комнату');
  $('chapter').textContent=progress.phone?'Воспоминание I · Первое сообщение':'Воспоминание I · 31 июля 2021';
 }
 function showDialog(title,body,button,callback){
