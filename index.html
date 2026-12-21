@@ -144,16 +144,21 @@ const phoneGlow=new THREE.PointLight(0x9cb8ff,1.8,1.3);phoneGlow.position.set(3.
 const phoneHit=new THREE.Mesh(new THREE.BoxGeometry(.8,.65,.9),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));phoneHit.position.set(3.1,1.55,6.25);phoneHit.name='phoneTarget';scene.add(phoneHit);
 // small black cat resting on the bed: Morсik.
 const catMat=mat(0x17151b,.9);
-const cat=group(-1.05,1.28,5.75);
+const cat=group(-1.05,1.38,5.75);
 const body=new THREE.Mesh(new THREE.SphereGeometry(.35,20,16),catMat);body.scale.set(1.35,.72,.85);body.castShadow=true;cat.add(body);
 const head=new THREE.Mesh(new THREE.SphereGeometry(.22,20,16),catMat);head.position.set(.35,.1,-.1);head.castShadow=true;cat.add(head);
 for(let x of [.22,.48]){const ear=new THREE.Mesh(new THREE.ConeGeometry(.09,.2,4),catMat);ear.position.set(x,.29,-.12);cat.add(ear)}
 for(let x of [.29,.42]){const eye=sphere(0,0,0,.025,mat(0xe4c98e));eye.position.set(x,.13,.09);cat.add(eye)}
+// Four small paws rest on the duvet so Morсik visibly sits on the bed.
+for(const x of [-.25,.25])for(const z of [-.17,.17]){const paw=new THREE.Mesh(new THREE.SphereGeometry(.085,12,10),catMat);paw.scale.set(1,.72,1.15);paw.position.set(x,-.17,z);paw.castShadow=true;cat.add(paw)}
+// A curled tail, kept close to the body.
+const tailCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.38,-.02,.08),new THREE.Vector3(-.62,-.02,.18),new THREE.Vector3(-.68,.13,.36),new THREE.Vector3(-.48,.2,.43)]);
+const tail=new THREE.Mesh(new THREE.TubeGeometry(tailCurve,18,.065,8,false),catMat);tail.castShadow=true;cat.add(tail);
 // Player starts outside, facing the closed door. Then crosses the threshold.
 const hallwayFloor=box('hall floor',-1.85,-.18,-2.8,5,.25,6,mat(0x40313a));
 const hallwayWall=box('hall wall',-1.85,2,-5.7,5,4,.2,wall2);
 camera.position.set(-1.1,1.65,1.35);camera.lookAt(0,1.65,6.1);
-let entered=true, doorOpen=true, anim=null, drag=false,lastX=0,lastY=0; progress.entered=true; doorPivot.rotation.y=-1.48;
+let entered=true, doorOpen=true, anim=null, drag=false,downX=0,downY=0; doorPivot.rotation.y=-1.48;
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 function setHint(t){$('hint').textContent=t}
 function updateUI(){
@@ -189,15 +194,16 @@ function tryInteract(x,y){
  // aim assist: if the user taps the desk area, raycast against the phone's broad target volume
  if(!progress.phone){const v=new THREE.Vector3(3.1,1.5,6.25).project(camera);const sx=(v.x+1)*innerWidth/2,sy=(1-v.y)*innerHeight/2;if(Math.hypot(sx-x,sy-y)<Math.min(130,innerWidth*.25)){pickPhone();return}}
 }
-renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;lastX=e.clientX;lastY=e.clientY;});
-renderer.domElement.addEventListener('pointerup',e=>{if(!drag)return;drag=false;if(Math.abs(e.clientX-lastX)+Math.abs(e.clientY-lastY)<8)tryInteract(e.clientX,e.clientY)});
+renderer.domElement.addEventListener('pointerdown',e=>{drag=true;downX=e.clientX;downY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{});
+renderer.domElement.addEventListener('pointerup',e=>{if(!drag)return;drag=false;if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)<10)tryInteract(e.clientX,e.clientY)});
+renderer.domElement.addEventListener('pointercancel',()=>{drag=false});
 
 window.addEventListener('keydown',e=>{if(e.key==='e'||e.key==='Enter'){if(!entered)openDoor();else if(!progress.phone)pickPhone()}});
-$('begin').onclick=()=>{$('start').classList.add('hidden');};
+$('begin').onclick=()=>{$('start').classList.add('hidden');progress.entered=true;save();setHint('Ты в своей комнате. Осмотрись и найди телефон на письменном столе.');};
 $('pauseBtn').onclick=()=>showDialog('Пауза','История остановлена. Можно продолжить воспоминание в любой момент.','Продолжить');
 $('settingsBtn').onclick=()=>showDialog('Настройки','Звук и графика будут добавлены отдельно. Сейчас камера закреплена у двери и не вращается.','Понятно');
-if(progress.entered){entered=true;doorOpen=true;doorPivot.rotation.y=-1.48;camera.position.set(-1.1,1.65,1.35);camera.lookAt(0,1.65,6.1);$('start').classList.add('hidden');setHint(progress.phone?'Телефон уже найден.':'Найди телефон на письменном столе.');} else {$('start').classList.add('hidden');setHint('31 июля 2021 года. Найди телефон в своей комнате.');}
+entered=true;doorOpen=true;doorPivot.rotation.y=-1.48;camera.position.set(-1.1,1.65,1.35);camera.lookAt(0,1.65,6.1);setHint(progress.phone?'Телефон уже найден.':'Нажми «Начать воспоминание», чтобы войти в историю.');
 updateUI();
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))});
 const clock=new THREE.Clock();
