@@ -11,25 +11,25 @@
 #game{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 35%,#493440,#17131a 75%)}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,#100c18a8 100%);z-index:2}
-#top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;background:linear-gradient(#130f19bb,transparent);pointer-events:none}
+#top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top)) 22px 18px;background:linear-gradient(#241821c9,transparent);pointer-events:none}
 .brand{font:10px Arial;letter-spacing:.24em;color:#e8c99e}.chapter{font-size:12px;color:#e8d8ca}
-#hint{position:fixed;z-index:6;left:50%;bottom:calc(105px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;padding:11px 17px;border:1px solid #d5b17d66;background:#17131bdc;backdrop-filter:blur(10px);color:#f3dfc7;font-size:14px;line-height:1.35;box-shadow:0 10px 35px #0006}
-#bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:12px 16px calc(13px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:linear-gradient(transparent,#100d14dd 35%);pointer-events:none}
-#inventory{display:flex;gap:8px;align-items:center} .slot{width:48px;height:48px;border:1px solid #b9947155;background:#211b24d9;border-radius:7px;display:grid;place-items:center;color:#e8c99e;font-size:21px}.slot small{font:9px Arial;color:#d9c8b9}
-#goal{margin-left:auto;font:11px Arial;color:#d8c8bc;text-align:right;max-width:145px;line-height:1.35}#goal b{display:block;color:#e8c99e;font-weight:normal;margin-bottom:4px;letter-spacing:.12em}
+#hint{position:fixed;z-index:6;left:76px;bottom:calc(105px + env(safe-area-inset-bottom));transform:none;width:max-content;max-width:min(330px,68vw);text-align:left;padding:13px 18px;border:1px solid #d5b17d88;border-radius:18px 18px 18px 4px;background:#241b25d9;backdrop-filter:blur(10px);color:#f3dfc7;font-size:14px;line-height:1.4;box-shadow:0 10px 35px #0006}
+#bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:12px 18px calc(17px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(transparent,#17121bd9 28%);pointer-events:none}
+#inventory{display:flex;gap:9px;align-items:center;justify-content:center}.slot{width:clamp(43px,7vw,66px);height:clamp(43px,7vw,66px);border:1px solid #e8c99e99;background:linear-gradient(145deg,#fff1dc33,#4a263b99);backdrop-filter:blur(8px);border-radius:11px;display:grid;place-items:center;color:#f6dfbd;font-size:22px;box-shadow:inset 0 0 13px #f7dfb522,0 3px 14px #0005;position:relative}.slot:after{content:'✦';position:absolute;right:5px;top:3px;color:#e8c99e88;font-size:9px}.slot small{font:8px Arial;color:#e9d8c8;letter-spacing:.08em}
+#goal{display:none}
 #overlay{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:#100c15b8;backdrop-filter:blur(8px)}#overlay.open{display:grid}.dialog{width:min(440px,100%);padding:25px;background:linear-gradient(145deg,#392c38,#211b25);border:1px solid #c09b7766;box-shadow:0 24px 70px #000b}.eyebrow{font:10px Arial;letter-spacing:.2em;color:#e8c99e;text-transform:uppercase}.dialog h2{font-size:27px;font-weight:normal;margin:10px 0;color:#f1ddc6}.dialog p{font-size:15px;line-height:1.6;color:#e1d3cb}.btn{border:1px solid #c49a78;background:#754356;color:#fff0e4;padding:12px 18px;font:14px Georgia;cursor:pointer;margin:8px 8px 0 0}.btn.secondary{background:#302630;border-color:#91766e}
 #start{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:25px;text-align:center;background:radial-gradient(ellipse at 50% 38%,#684956,#211923 66%,#100e14)}#start.hidden{display:none}.startcard{max-width:480px}.moon{font-size:38px;color:#e8c99e;text-shadow:0 0 35px #edc99488}.startcard h1{font-size:clamp(42px,10vw,66px);font-weight:normal;line-height:1;margin:20px 0 14px;color:#f1ddc6}.startcard p{color:#d2c0b9;line-height:1.65;font-size:15px;margin:0 auto 24px;max-width:360px}.startcard .btn{min-width:210px}
-#crosshair{position:fixed;z-index:4;left:50%;top:50%;width:7px;height:7px;border:1px solid #f4dfc6aa;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:.5}
+#crosshair{display:none}
 #toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:8;color:#f1d8b7;font:11px Arial;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .4s;pointer-events:none}
-@media(max-width:600px){#top{padding-left:13px;padding-right:13px}.brand{font-size:9px}#hint{font-size:13px;bottom:calc(91px + env(safe-area-inset-bottom))}.slot{width:43px;height:43px}#goal{font-size:10px;max-width:115px}.dialog{padding:21px}}
+@media(max-width:600px){#top{padding-left:13px;padding-right:13px}.brand{font-size:9px}#hint{font-size:12px;left:14px;bottom:calc(91px + env(safe-area-inset-bottom));max-width:72vw}.slot{width:43px;height:43px}#goal{display:none}.dialog{padding:21px}}
 </style>
 </head>
 <body>
 <div id="game"></div><div id="vignette"></div>
-<header id="top"><div class="brand">ДО БОЯ КУРАНТОВ</div><div class="chapter" id="chapter">Воспоминание I · 31 июля 2021</div></header>
+<header id="top"><div><div class="brand">ДО БОЯ КУРАНТОВ</div><div class="chapter" id="chapter">Глава I · 31 июля 2021</div></div><div style="display:flex;gap:9px;pointer-events:auto"><button class="btn secondary" id="pauseBtn" aria-label="Пауза" style="margin:0;padding:8px 12px;border-radius:50%">Ⅱ</button><button class="btn secondary" id="settingsBtn" aria-label="Настройки" style="margin:0;padding:8px 12px;border-radius:50%">⚙</button></div></header>
 <div id="crosshair"></div><div id="toast"></div>
 <div id="hint">Перед тобой закрытая дверь. Нажми на неё, чтобы войти.</div>
-<footer id="bottom"><div id="inventory"><div class="slot"><small>ПУСТО</small></div></div><div id="goal"><b>ТВОЯ ЦЕЛЬ</b><span id="goalText">Открыть дверь и войти в комнату</span></div></footer>
+<footer id="bottom"><div id="inventory"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div></footer>
 <div id="overlay"><div class="dialog" id="dialog"></div></div>
 <div id="start"><div class="startcard"><div class="moon">☾</div><div class="eyebrow">личная история · глава первая</div><h1>До боя<br>курантов</h1><p>31 июля 2021 года. Ты стоишь перед дверью своей комнаты. За ней обычный летний день, Морсик и телефон, который скоро изменит ход этой истории.</p><button class="btn" id="begin">Подойти к двери</button></div></div>
 <script type="module">
@@ -48,10 +48,11 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWid
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
 $('game').appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xc9c5e8,0x45302d,1.6));
+scene.add(new THREE.HemisphereLight(0xfff4df,0x756052,2.1));
+const sun=new THREE.DirectionalLight(0xffe6c2,2.5);sun.position.set(3.5,6,1);sun.castShadow=true;scene.add(sun);
 const warm=new THREE.PointLight(0xffc88e,34,13,2);warm.position.set(1.7,3.3,5.3);warm.castShadow=true;scene.add(warm);
 const ceiling=new THREE.PointLight(0xffd5a5,22,12,2);ceiling.position.set(-2.2,3.4,3.8);scene.add(ceiling);
-const windowLight=new THREE.PointLight(0x9caee8,14,9,2);windowLight.position.set(2.4,2.4,0.3);scene.add(windowLight);
+const windowLight=new THREE.PointLight(0xffe2b4,20,11,2);windowLight.position.set(2.4,2.4,0.3);scene.add(windowLight);
 const mat=(color,rough=.8,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
 const wood=mat(0x69483c),woodLight=mat(0x9b7055),cream=mat(0xe9e0d5),fabric=mat(0x87556a),fabricLight=mat(0xc8aaa5),dark=mat(0x342631),gold=mat(0xc9a16f,.35,.65),wall=mat(0x67505a),wall2=mat(0x493744),white=mat(0xf0e9df),glass=new THREE.MeshPhysicalMaterial({color:0x9ba6c8,roughness:.16,metalness:.1,transparent:true,opacity:.38});
 function box(name,x,y,z,w,h,d,material,opts={}){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.name=name;m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
@@ -151,12 +152,12 @@ for(let x of [.29,.42]){const eye=sphere(0,0,0,.025,mat(0xe4c98e));eye.position.
 // Player starts outside, facing the closed door. Then crosses the threshold.
 const hallwayFloor=box('hall floor',-1.85,-.18,-2.8,5,.25,6,mat(0x40313a));
 const hallwayWall=box('hall wall',-1.85,2,-5.7,5,4,.2,wall2);
-camera.position.set(-1.85,1.68,-4.25);camera.lookAt(-1.85,1.55,.1);
-let entered=progress.entered, doorOpen=false, anim=null, yaw=0,pitch=0,drag=false,lastX=0,lastY=0;
+camera.position.set(-1.1,1.65,1.35);camera.lookAt(0,1.65,6.1);
+let entered=true, doorOpen=true, anim=null, drag=false,lastX=0,lastY=0; progress.entered=true; doorPivot.rotation.y=-1.48;
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 function setHint(t){$('hint').textContent=t}
 function updateUI(){
- $('inventory').innerHTML=progress.phone?'<div class="slot">📱<small>ТЕЛЕФОН</small></div>':'<div class="slot"><small>ПУСТО</small></div>';
+ $('inventory').innerHTML=Array.from({length:6},(_,i)=>i===0&&progress.phone?'<div class="slot">📱</div>':'<div class="slot"></div>').join('');
  $('goalText').textContent=progress.phone?(progress.read?'Первая переписка сохранена':'Открыть найденный телефон'):(entered?'Найти телефон в комнате':'Открыть дверь и войти в комнату');
  $('chapter').textContent=progress.phone?'Воспоминание I · Первое сообщение':'Воспоминание I · 31 июля 2021';
 }
@@ -190,12 +191,14 @@ function tryInteract(x,y){
  if(!progress.phone){const v=new THREE.Vector3(3.1,1.5,6.25).project(camera);const sx=(v.x+1)*innerWidth/2,sy=(1-v.y)*innerHeight/2;if(Math.hypot(sx-x,sy-y)<Math.min(130,innerWidth*.25)){pickPhone();return}}
 }
 renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(!drag||!entered)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=Math.max(-.55,Math.min(.55,pitch-dy*.003));camera.rotation.set(pitch,yaw,0,'YXZ')});
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;lastX=e.clientX;lastY=e.clientY;});
 renderer.domElement.addEventListener('pointerup',e=>{if(!drag)return;drag=false;if(Math.abs(e.clientX-lastX)+Math.abs(e.clientY-lastY)<8)tryInteract(e.clientX,e.clientY)});
-renderer.domElement.addEventListener('click',e=>{if(!entered)openDoor()});
+
 window.addEventListener('keydown',e=>{if(e.key==='e'||e.key==='Enter'){if(!entered)openDoor();else if(!progress.phone)pickPhone()}});
-$('begin').onclick=()=>{$('start').classList.add('hidden');setHint('Нажми на дверь перед собой, чтобы открыть её.');};
-if(progress.entered){entered=true;doorOpen=true;doorPivot.rotation.y=-1.48;camera.position.set(-1.1,1.65,1.35);camera.lookAt(0,1.65,6.1);$('start').classList.add('hidden');setHint(progress.phone?'Телефон уже найден. Воспоминание сохранено.':'Ты вернулась в комнату. Найди телефон на письменном столе.');}
+$('begin').onclick=()=>{$('start').classList.add('hidden');};
+$('pauseBtn').onclick=()=>showDialog('Пауза','История остановлена. Можно продолжить воспоминание в любой момент.','Продолжить');
+$('settingsBtn').onclick=()=>showDialog('Настройки','Звук и графика будут добавлены отдельно. Сейчас камера закреплена у двери и не вращается.','Понятно');
+if(progress.entered){entered=true;doorOpen=true;doorPivot.rotation.y=-1.48;camera.position.set(-1.1,1.65,1.35);camera.lookAt(0,1.65,6.1);$('start').classList.add('hidden');setHint(progress.phone?'Телефон уже найден.':'Найди телефон на письменном столе.');} else {$('start').classList.add('hidden');setHint('31 июля 2021 года. Найди телефон в своей комнате.');}
 updateUI();
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))});
 const clock=new THREE.Clock();
