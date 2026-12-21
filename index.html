@@ -42,6 +42,49 @@
 .choice{display:block;width:100%;text-align:left;background:#332a34;color:#f1e5dc;border:1px solid #8e716f;padding:12px 14px;margin:8px 0;font:14px Georgia;cursor:pointer}.choice:active{background:#624052}
 .title-screen{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:linear-gradient(#15121ac9,#15121aee),radial-gradient(ellipse at 50% 40%,#76505c,#1b1720 70%)}.title-card{width:min(100%,520px);text-align:center}.moon{font-size:35px;color:#e8c99e;text-shadow:0 0 35px #edc99488}.title-card h1{font-size:clamp(35px,9vw,58px);font-weight:normal;line-height:1.04;margin:17px 0 12px;color:#f1ddc6}.title-card p{color:#c7b6b0;line-height:1.6;font-size:14px;max-width:360px;margin:0 auto 20px}.title-card .btn{min-width:190px}.title-note{font:9px Arial;letter-spacing:.2em;color:#9e8d8c;margin-top:30px}
 @media(max-width:520px){.topbar{height:52px;padding:0 12px}.brand{font-size:9px}.chapter-label{font-size:10px}.main{padding:9px 8px 6px}.scene{height:min(62svh,560px);min-height:345px}.window-frame{right:9%;width:29%;height:46%}.wardrobe{width:25%;height:61%;bottom:21%}.bed{left:8%;width:58%;height:26%;bottom:17%}.desk{width:27%;bottom:23%}.lamp{bottom:31%;left:10%}.hs-bed{width:61%}.slot{width:47px;height:49px;flex-basis:47px}.bottom{padding-left:8px;padding-right:8px}.task{font-size:10px;max-width:93px}.dialog{padding:19px}.scene-caption{font-size:12px}}
+
+/* Планировка спальни согласована с пользователем: вид сверху */
+.scene{height:min(64svh,590px);min-height:360px;background:#57433d;border-radius:3px}
+.wall{inset:0;background:#5a4844;border:15px solid #d0bca7;box-shadow:inset 0 0 0 2px #30252b}
+.wall:after{inset:15px;background:repeating-linear-gradient(90deg,#6a5148 0 2px,#765c50 2px 72px);opacity:.9}
+.floor{display:none}
+.ceiling-glow{display:none}
+.garland{top:14px;left:8%;right:8%;z-index:5}
+.window-frame{right:1.5%;top:43%;width:7%;height:28%;border:5px solid #d7c5ad;background:linear-gradient(90deg,#303c52,#76647a 55%,#c18e82);z-index:6}
+.window-frame:before{left:48%;width:3px;background:#d7c5ad}
+.window-frame:after{top:48%;height:3px;background:#d7c5ad}
+.curtain{display:none}
+.wardrobe{left:36%;right:auto;bottom:2%;width:37%;height:13%;z-index:4;background:linear-gradient(180deg,#eee8df,#c9bdb4);border:4px solid #a7988c;box-shadow:inset 0 0 0 2px #fff8,0 5px 10px #0005}
+.wardrobe:before{left:0;right:0;top:48%;bottom:auto;height:3px;width:auto;background:#a89a90}
+.wardrobe:after{left:49%;top:0;bottom:0;width:7px;background:#783d53}
+.ribbon{left:14%;top:0;bottom:0;width:6px}
+.bed{left:3%;top:5%;bottom:auto;width:39%;height:30%;z-index:4;background:linear-gradient(90deg,#eee4da 0 27%,#8c596b 28% 100%);border-radius:8px;box-shadow:0 7px 13px #0007}
+.bed:before{left:5%;top:8%;width:19%;height:84%;box-shadow:0 0 #e7d9d1}
+.bed:after{left:27%;right:auto;top:0;bottom:0;width:10px;height:auto;background:#613c4b}
+.desk{left:auto;right:5%;top:5%;bottom:auto;width:29%;height:17%;z-index:4;background:linear-gradient(180deg,#a77b5d,#654438);box-shadow:0 5px 0 #38272a,0 8px 12px #0006}
+.desk:before,.desk:after{top:auto;bottom:-12px;height:12px;width:7px}
+.lamp{left:auto;right:10%;top:8%;bottom:auto;width:35px;height:35px;z-index:5}
+.book-stack{left:auto;right:19%;top:14%;bottom:auto;width:30px}
+.rug{left:28%;top:39%;bottom:auto;width:42%;height:30%;background:radial-gradient(ellipse,#96716b,#6b4c52 70%,#49323b)}
+.hs-desk{left:auto;right:3%;top:3%;bottom:auto;width:33%;height:22%}
+.hs-bed{left:2%;top:3%;bottom:auto;width:42%;height:34%}
+.hs-wardrobe{left:34%;right:auto;top:auto;bottom:1%;width:41%;height:16%}
+.hs-window{right:0;top:40%;width:10%;height:33%}
+.scene:before{content:"";position:absolute;left:3%;top:40%;width:12%;height:55%;z-index:3;background:linear-gradient(90deg,#eee8df,#c9bdb4);border:4px solid #a7988c;border-radius:5px;box-shadow:0 7px 12px #0006}
+.scene:after{content:"КРОВАТЬ СЕСТРЫ";position:absolute;left:2%;top:61%;width:14%;height:25%;z-index:4;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font:10px Arial,sans-serif;letter-spacing:.08em;color:#382a29;background:linear-gradient(90deg,#eee4da 0 25%,#bda1a0 26% 100%);border:3px solid #9a8179;border-radius:5px;pointer-events:none}
+.scene-caption{bottom:10px}
+@media(max-width:520px){
+ .scene{height:min(62svh,560px);min-height:345px}
+ .window-frame{right:1.5%;top:43%;width:7%;height:28%}
+ .wardrobe{left:36%;right:auto;bottom:2%;width:37%;height:13%}
+ .bed{left:3%;top:5%;width:39%;height:30%;bottom:auto}
+ .desk{right:5%;top:5%;width:29%;height:17%;bottom:auto}
+ .hs-bed{left:2%;top:3%;width:42%;height:34%;bottom:auto}
+ .hs-desk{right:3%;top:3%;width:33%;height:22%;bottom:auto}
+ .hs-wardrobe{left:34%;right:auto;bottom:1%;width:41%;height:16%}
+ .hs-window{right:0;top:40%;width:10%;height:33%}
+}
+
 </style>
 </head>
 <body>
